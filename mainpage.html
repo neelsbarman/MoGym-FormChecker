@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MOGYM Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background: #000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    color: #ff4d4d;
+    margin: 0;
+}
+
+.navbar button {
+    background: #ff4d4d;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Layout */
+.container {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #1a1a1a;
+    height: calc(100vh - 60px);
+    padding: 20px;
+}
+
+.sidebar p {
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.sidebar p:hover {
+    color: #ff4d4d;
+}
+
+/* Sidebar inputs */
+.sidebar input {
+    width: 90%;
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    margin-top: 5px;
+}
+
+/* Transparent buttons */
+.sidebar button {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.sidebar button:hover {
+    background: white;
+    color: black;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Cards */
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+/* Buttons */
+.view-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h1>MOGYM</h1>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+    <!-- ✅ UPDATED SIDEBAR -->
+    <div class="sidebar">
+
+        <p onclick="toggleUser()">👤 User</p>
+
+        <div id="userPanel" style="display:none;">
+            <p><b>Username:</b> demo_user</p>
+
+            <!-- USERNAME SECTION -->
+            <button onclick="toggleUsernameInput()">Change Username</button>
+
+            <div id="usernameBox" style="display:none;">
+                <input type="text" placeholder="New Username">
+                <button onclick="changeUsername()">Save Username</button>
+            </div>
+
+            <!-- PASSWORD SECTION -->
+            <button onclick="togglePasswordInput()">Change Password</button>
+
+            <div id="passwordBox" style="display:none;">
+                <input type="password" placeholder="New Password">
+                <button onclick="changePassword()">Save Password</button>
+            </div>
+
+            <!-- DELETE -->
+            <button onclick="deleteAccount()" style="background:red; border:none; color:white;">
+                Delete Account
+            </button>
+        </div>
+        <p onclick="goTo('plan.html')">📅 Today's Plan</p>
+    </div>
+
+    <!-- Main Content (UNCHANGED) -->
+    <div class="main">
+
+        <div class="card">
+            <h2>🏋 Workouts</h2>
+            <p>Explore exercises, muscle groups, and proper techniques.</p>
+            <button class="view-btn" onclick="goTo('workouts.html')">View More</button>
+        </div>
+
+        <div class="card">
+            <h2>🥗 Nutrition</h2>
+            <p>Learn about diet plans, macros, and healthy eating.</p>
+            <button class="view-btn" onclick="goTo('nutrition.html')">View More</button>
+        </div>
+
+        <div class="card">
+            <h2>📊 Progress</h2>
+            <p>Track your lifts, reps, and improvement over time.</p>
+            <button class="view-btn" onclick="goTo('progress.html')">View More</button>
+        </div>
+
+        <div class="card">
+            <h2>📅 Planner</h2>
+            <p>Create and manage your workout schedule.</p>
+            <button class="view-btn" onclick="goTo('planner.html')">View More</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function logout() {
+    window.location.href = "index.html";
+}
+
+function goTo(page) {
+    window.location.href = page;
+}
+
+function toggleUser() {
+    let panel = document.getElementById("userPanel");
+    panel.style.display = panel.style.display === "none" ? "block" : "none";
+}
+
+function toggleUsernameInput() {
+    let box = document.getElementById("usernameBox");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function togglePasswordInput() {
+    let box = document.getElementById("passwordBox");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+}
+function changeUsername() {
+    alert("Username change later");
+}
+
+function changePassword() {
+    alert("Password change later");
+}
+
+function deleteAccount() {
+    if (confirm("Are you sure?")) {
+        alert("Account deleted later");
+    }
+}
+</script>
+
+</body>
+</html>

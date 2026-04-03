@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MOGYM</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61') no-repeat center center/cover;
+            height: 100vh;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.75);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 80px;
+            margin: 0;
+            letter-spacing: 5px;
+        }
+
+        h2 {
+            font-weight: 300;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .register {
+            background-color: #ff4d4d;
+        }
+
+        .signin {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .signin:hover {
+            background-color: white;
+            color: black;
+        }
+
+        .form-box {
+            margin-top: 30px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .submit-btn {
+            background-color: #ff4d4d;
+            color: white;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <h1>MOGYM</h1>
+    <h2>More Out of Every Move</h2>
+
+    <div class="buttons">
+        <button class="btn register" onclick="showRegister()">Register Now</button>
+        <button class="btn signin" onclick="showLogin()">Sign In</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="form-box">
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button class="btn submit-btn">Login</button>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" class="form-box">
+        <input type="text" placeholder="Enter Name">
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Set Password">
+        <input type="password" placeholder="Confirm Password">
+        <input type="date">
+        <button class="btn submit-btn">Register</button>
+    </div>
+</div>
+
+<script>
+    function showLogin() {
+        document.getElementById("loginForm").style.display = "flex";
+        document.getElementById("registerForm").style.display = "none";
+    }
+
+    function showRegister() {
+        document.getElementById("registerForm").style.display = "flex";
+        document.getElementById("loginForm").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
