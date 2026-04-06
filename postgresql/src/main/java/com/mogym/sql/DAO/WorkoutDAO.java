@@ -1,0 +1,59 @@
+package com.mogym.sql.DAO;
+
+import com.mogym.sql.config.DatabaseConnection;
+import com.mogym.sql.model.workout;
+import java.sql.*;
+import java.util.*;
+
+public class WorkoutDAO {
+    public void insertWorkout(workout workout) throws SQLException {
+        String sql = "INSERT INTO workout (user_id, date, notes, workout_type) VALUES (?, ?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, workout.getUserId());
+            stmt.setDate(2, java.sql.Date.valueOf(workout.getDate()));
+            stmt.setString(3, workout.getNotes());
+            stmt.setString(4, workout.getWorkout_type());
+            stmt.executeUpdate();
+        }
+    }
+    public workout getWorkoutById(int workoutId) throws SQLException {
+        String sql = "SELECT * FROM workout WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, workoutId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    workout workout = new workout();
+                    workout.setId(rs.getInt("id"));
+                    workout.setUserId(rs.getInt("user_id"));
+                    workout.setDate(rs.getDate("date").toLocalDate());
+                    workout.setNotes(rs.getString("notes"));
+                    workout.setWorkout_type(rs.getString("workout_type"));
+                    return workout;
+                }
+            }
+        }
+        return null;
+    }
+
+    public workout getWorkoutByUserId(int userId) throws SQLException {
+        String sql = "SELECT * FROM workout WHERE user_id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, userId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    workout workout = new workout();
+                    workout.setId(rs.getInt("id"));
+                    workout.setUserId(rs.getInt("user_id"));
+                    workout.setDate(rs.getDate("date").toLocalDate());
+                    workout.setNotes(rs.getString("notes"));
+                    workout.setWorkout_type(rs.getString("workout_type"));
+                    return workout;
+                }
+            }
+        }
+        return null;
+    }
+}
