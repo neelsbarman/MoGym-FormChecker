@@ -1,7 +1,0 @@
-database : 
-
-1)progress checker (will take values every month for each exercise entered by user so user can look back and compare)
-2)list of all exercises along with the muscle groups they target
-3)list of common foods along with micros and macros
-4)personal training split for weekly use
-5) IMPORTANT : 
