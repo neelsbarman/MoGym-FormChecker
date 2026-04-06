@@ -1,5 +1,0 @@
-homepage
-create account or sign in - username and password
-if(creating) -> name bday and gender 
-
-now ur inside the website
