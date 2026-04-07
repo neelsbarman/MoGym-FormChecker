@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MOGYM AI Form Check</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background: #000;
+    padding: 15px 30px;
+}
+
+.navbar h1 {
+    color: #ff4d4d;
+    margin: 0;
+}
+
+/* Description */
+.description {
+    padding: 20px;
+    text-align: center;
+}
+
+/* Split layout */
+.container {
+    display: flex;
+    height: calc(100vh - 140px);
+}
+
+/* Left and Right */
+.section {
+    flex: 1;
+    padding: 20px;
+    border-top: 1px solid #333;
+}
+
+.left {
+    border-right: 1px solid #333;
+}
+
+/* Video */
+video {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* Placeholder box */
+.placeholder {
+    width: 100%;
+    height: 300px;
+    border: 2px dashed #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: #888;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ff4d4d;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h1>MOGYM AI</h1>
+</div>
+
+<!-- Description -->
+<div class="description">
+    <p>
+        We take your video as input through your camera and send it to our AI model.
+        The AI analyzes your workout form, identifies mistakes, and gives suggestions
+        on how to improve and perform exercises correctly.
+    </p>
+</div>
+
+<!-- Split Screen -->
+<div class="container">
+
+    <!-- LEFT: Camera -->
+    <div class="section left">
+        <h2>🎥 Your Camera</h2>
+        <video id="video" autoplay></video>
+        <button onclick="startCamera()">Start Camera</button>
+    </div>
+
+    <!-- RIGHT: AI Output -->
+    <div class="section">
+        <h2>🤖 AI Analysis</h2>
+        <div class="placeholder">
+            AI overlay output will appear here
+        </div>
+    </div>
+
+</div>
+
+<script>
+function startCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        document.getElementById("video").srcObject = stream;
+    })
+    .catch(err => {
+        alert("Camera access denied");
+        console.error(err);
+    });
+}
+</script>
+
+</body>
+</html>
