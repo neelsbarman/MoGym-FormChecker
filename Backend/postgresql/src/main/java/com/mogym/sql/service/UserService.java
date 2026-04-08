@@ -21,4 +21,8 @@ public class UserService {
             System.out.println(user.getUsername() + " - " + user.getDob());
         }
     }
+
+    public void deleteUser(String name) throws SQLException {
+        dao.delete(name);
+    }
 }
