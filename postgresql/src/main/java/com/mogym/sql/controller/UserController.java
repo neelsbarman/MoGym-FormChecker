@@ -14,5 +14,4 @@ public class UserController {
     public void addUser(@PathVariable String usrname, @RequestBody Users entry) throws SQLException {
         service.addUser( usrname, entry.getPassword(), entry.getDob());
             }
-
 }
