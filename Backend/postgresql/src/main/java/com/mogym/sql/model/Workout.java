@@ -2,7 +2,7 @@ package com.mogym.sql.model;
 
 import java.time.LocalDate;
 
-public class workout {
+public class Workout {
     private int id; 
     private int userId;
     LocalDate date;

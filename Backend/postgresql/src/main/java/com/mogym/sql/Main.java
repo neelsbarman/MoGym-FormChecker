@@ -1,14 +1,11 @@
 package com.mogym.sql;
 
-import java.time.LocalDate;
-import java.util.*;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import com.mogym.sql.service.UserService;
-
+@SpringBootApplication
 public class Main {
-    public static void main(String[] args) throws Exception {
-        UserService userService = new UserService();
-        
-        userService.displayUsers();
+    public static void main(String[] args) {
+        SpringApplication.run(Main.class, args);
     }
 }

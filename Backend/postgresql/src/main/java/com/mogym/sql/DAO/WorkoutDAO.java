@@ -1,12 +1,12 @@
 package com.mogym.sql.DAO;
 
 import com.mogym.sql.config.DatabaseConnection;
-import com.mogym.sql.model.workout;
+import com.mogym.sql.model.Workout;
 import java.sql.*;
 import java.util.*;
 
 public class WorkoutDAO {
-    public void insertWorkout(workout workout) throws SQLException {
+    public void insertWorkout(Workout workout) throws SQLException {
         String sql = "INSERT INTO workout (user_id, date, notes, workout_type) VALUES (?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -17,14 +17,14 @@ public class WorkoutDAO {
             stmt.executeUpdate();
         }
     }
-    public workout getWorkoutById(int workoutId) throws SQLException {
+    public Workout getWorkoutById(int workoutId) throws SQLException {
         String sql = "SELECT * FROM workout WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, workoutId);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    workout workout = new workout();
+                    Workout workout = new Workout();
                     workout.setId(rs.getInt("id"));
                     workout.setUserId(rs.getInt("user_id"));
                     workout.setDate(rs.getDate("date").toLocalDate());
@@ -37,14 +37,14 @@ public class WorkoutDAO {
         return null;
     }
 
-    public workout getWorkoutByUserId(int userId) throws SQLException {
+    public Workout getWorkoutByUserId(int userId) throws SQLException {
         String sql = "SELECT * FROM workout WHERE user_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, userId);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    workout workout = new workout();
+                    Workout workout = new Workout();
                     workout.setId(rs.getInt("id"));
                     workout.setUserId(rs.getInt("user_id"));
                     workout.setDate(rs.getDate("date").toLocalDate());
