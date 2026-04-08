@@ -1,4 +1,4 @@
-package com.mogym.sql.Service;
+package com.mogym.sql.service;
 
 import com.mogym.sql.DAO.UserDAO;
 import com.mogym.sql.model.Users;
@@ -8,8 +8,9 @@ import java.time.LocalDate;
 public class UserService {
     private UserDAO dao = new UserDAO();
 
-    public void addUser(String name, String password,LocalDate dob) throws SQLException {
+    public void addUser(int id, String name, String password, LocalDate dob) throws SQLException {
         Users user = new Users();
+        user.setId(id);
         user.setUsername(name);
         user.setPassword(password);
         user.setDob(dob);

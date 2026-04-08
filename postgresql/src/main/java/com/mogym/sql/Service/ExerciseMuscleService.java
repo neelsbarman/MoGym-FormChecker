@@ -1,4 +1,4 @@
-package com.mogym.sql.Service;
+package com.mogym.sql.service;
 
 import com.mogym.sql.DAO.ExerciseMuscleDAO;
 import com.mogym.sql.model.ExerciseMuscle;
