@@ -97,32 +97,71 @@
 
     <!-- Login Form -->
     <div id="loginForm" class="form-box">
-        <input type="text" placeholder="Username">
-        <input type="password" placeholder="Password">
+        <input id="loginUsername" type="text" placeholder="Username">
+        <input id="loginPassword" type="password" placeholder="Password">
         <button class="btn submit-btn">Login</button>
     </div>
 
     <!-- Register Form -->
     <div id="registerForm" class="form-box">
-        <input type="text" placeholder="Enter Name">
-        <input type="text" placeholder="Username">
-        <input type="password" placeholder="Set Password">
-        <input type="password" placeholder="Confirm Password">
-        <input type="date">
-        <button class="btn submit-btn">Register</button>
+        <input id="name" type="text" placeholder="Enter Name">
+        <input id="username" type="text" placeholder="Username">
+        <input id="password" type="password" placeholder="Set Password">
+        <input id="confirmPassword" type="password" placeholder="Confirm Password">
+        <input id="dob" type="date">
+        <button class="btn submit-btn" onclick="registerUser()">Register</button>
     </div>
 </div>
 
 <script>
-    function showLogin() {
-        document.getElementById("loginForm").style.display = "flex";
-        document.getElementById("registerForm").style.display = "none";
+function showLogin() {
+    document.getElementById("loginForm").style.display = "flex";
+    document.getElementById("registerForm").style.display = "none";
+}
+
+function showRegister() {
+    document.getElementById("registerForm").style.display = "flex";
+    document.getElementById("loginForm").style.display = "none";
+}
+
+// ✅ REGISTER FUNCTION (CONNECTED TO BACKEND)
+function registerUser() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const dob = document.getElementById("dob").value;
+
+    // simple validation
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
     }
 
-    function showRegister() {
-        document.getElementById("registerForm").style.display = "flex";
-        document.getElementById("loginForm").style.display = "none";
-    }
+    const data = {
+        password: password,
+        dob: dob
+    };
+
+    fetch(`http://localhost:8080/users/${username}/entry`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => {
+        if (res.ok) {
+            // ✅ REDIRECT AFTER SUCCESS
+            window.location.href = "mainpage.html";
+        } else {
+            alert("Registration failed");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Error connecting to backend");
+    });
+}
 </script>
 
 </body>
