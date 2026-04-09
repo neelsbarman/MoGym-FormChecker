@@ -10,21 +10,25 @@ import com.mogym.sql.service.UserService;
 @RestController
 @RequestMapping("/users")
 public class UserController {
-    private final UserService service = new UserService();
+    private final UserService service;
+
+    public UserController(UserService service) {
+        this.service = service;
+    }
 
     @PostMapping("/entry")
-    public void register(@PathVariable String username, @RequestBody Users entry) throws SQLException {
-        if(!service.checkUserExists(username)) {
-            service.addUser(username, entry.getPassword(), entry.getDob()); 
+    public void register(@RequestBody Users entry) throws SQLException {
+        if(!service.checkUserExists(entry.getUsername())) {
+            service.addUser(entry.getUsername(), entry.getPassword(), entry.getDob());
         } else {
             throw new RuntimeException("User already exists");
         }
     }   
 
     @PostMapping("/login")
-    public boolean login(@PathVariable String username, @RequestBody Users entry, HttpSession session) throws SQLException {
-        if(service.validUser(username, entry.getPassword())) {
-            session.setAttribute("username", username);
+    public boolean login(@RequestBody Users entry, HttpSession session) throws SQLException {
+        if(service.validUser(entry.getUsername(), entry.getPassword())) {
+            session.setAttribute("username", entry.getUsername());
             return true;
         } else {
             return false;
