@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Workout Entries Demo</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 40px;
+      background: #f5f5f5;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    input {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Workout Tracker</h1>
+
+<div class="card">
+  <h2>Add Workout Entry</h2>
+  <input id="workoutId" placeholder="Workout ID" />
+  <input id="exerciseId" placeholder="Exercise ID" />
+  <input id="sets" placeholder="Sets" />
+  <input id="reps" placeholder="Reps" />
+  <input id="weight" placeholder="Weight" />
+  <input id="notes" placeholder="Notes" />
+  <button onclick="submitEntry()">Add Entry</button>
+</div>
+
+<div class="card">
+  <h2>View Entries</h2>
+  <input id="viewWorkoutId" placeholder="Workout ID" />
+  <button onclick="loadEntries()">Load Entries</button>
+  <div id="entries"></div>
+</div>
+
+<script>
+  async function submitEntry() {
+    const workoutId = document.getElementById("workoutId").value;
+
+    const entry = {
+      exerciseId: parseInt(document.getElementById("exerciseId").value),
+      sets: parseInt(document.getElementById("sets").value),
+      reps: parseInt(document.getElementById("reps").value),
+      weight: parseFloat(document.getElementById("weight").value),
+      notes: document.getElementById("notes").value
+    };
+
+    await fetch(`http://localhost:8080/workout-entries/${workoutId}/entry`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry)
+    });
+
+    alert("Entry added!");
+  }
+
+  async function loadEntries() {
+    const workoutId = document.getElementById("viewWorkoutId").value;
+
+    const res = await fetch(`http://localhost:8080/workout-entries/${workoutId}/entries`);
+    const data = await res.json();
+
+    const container = document.getElementById("entries");
+    container.innerHTML = "";
+
+    data.forEach(entry => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <p><b>Exercise:</b> ${entry.exerciseId}</p>
+        <p><b>Sets:</b> ${entry.sets}</p>
+        <p><b>Reps:</b> ${entry.reps}</p>
+        <p><b>Weight:</b> ${entry.weight}</p>
+        <p><b>Notes:</b> ${entry.notes}</p>
+        <hr>
+      `;
+      container.appendChild(div);
+    });
+  }
+</script>
+
+</body>
+</html>

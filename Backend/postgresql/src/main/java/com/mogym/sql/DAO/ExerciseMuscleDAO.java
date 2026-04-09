@@ -11,7 +11,7 @@ import java.util.*;
 public class ExerciseMuscleDAO {
 
     public List<ExerciseMuscle> getAll() throws SQLException {
-        String sql = "SELECT e.id AS exercise_id, e.name AS exercise_name, m.id AS muscle_id, m.name AS muscle_name " +
+        String sql = "SELECT e.id AS exercise_id, e.name AS exercise_name, e.description AS exercise_description, e.difficulty AS exercise_difficulty, e.equipment_name AS equipment_name, m.id AS muscle_id, m.name AS muscle_name " +
                      "FROM exercise_muscle em " +
                      "JOIN exercises e ON em.exercise_id = e.id " +
                      "JOIN muscle m ON em.muscle_id = m.id";
@@ -42,7 +42,7 @@ public class ExerciseMuscleDAO {
         return exerciseMuscleList;
     }
     public ExerciseMuscle getExerciseByExerciseID(int exerciseId) throws SQLException {
-        String sql = "SELECT e.id AS exercise_id, e.name AS exercise_name, m.id AS muscle_id, m.name AS muscle_name " +
+        String sql = "SELECT e.id AS exercise_id, e.name AS exercise_name, e.description AS exercise_description, e.difficulty AS exercise_difficulty, e.equipment_name AS equipment_name, m.id AS muscle_id, m.name AS muscle_name " +
                      "FROM exercise_muscle em " +
                      "JOIN exercises e ON em.exercise_id = e.id " +
                      "JOIN muscle m ON em.muscle_id = m.id " +
@@ -76,7 +76,7 @@ public class ExerciseMuscleDAO {
     }
     
     public List<ExerciseMuscle> getExerciseByMuscleID(int muscleId) throws SQLException {
-        String sql = "SELECT e.id AS exercise_id, e.name AS exercise_name, m.id AS muscle_id, m.name AS muscle_name " +
+        String sql = "SELECT e.id AS exercise_id, e.name AS exercise_name, e.description AS exercise_description, e.difficulty AS exercise_difficulty, e.equipment_name AS equipment_name, m.id AS muscle_id, m.name AS muscle_name " +
                      "FROM exercise_muscle em " +
                      "JOIN exercises e ON em.exercise_id = e.id " +
                      "JOIN muscle m ON em.muscle_id = m.id " +
@@ -86,7 +86,7 @@ public class ExerciseMuscleDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, muscleId);
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
+                while (rs.next()) {
                     ExerciseMuscle eam = new ExerciseMuscle();
                     Exercises exercise = new Exercises();
                     Muscle muscle = new Muscle();
@@ -111,7 +111,7 @@ public class ExerciseMuscleDAO {
     }
 
     public List<ExerciseMuscle> getExerciseByEquipmentName(String equipmentName) throws SQLException {
-        String sql = "SELECT e.id AS exercise_id, e.name AS exercise_name, m.id AS muscle_id, m.name AS muscle_name " +
+        String sql = "SELECT e.id AS exercise_id, e.name AS exercise_name, e.description AS exercise_description, e.difficulty AS exercise_difficulty, e.equipment_name AS equipment_name, m.id AS muscle_id, m.name AS muscle_name " +
                      "FROM exercise_muscle em " +
                      "JOIN exercises e ON em.exercise_id = e.id " +
                      "JOIN muscle m ON em.muscle_id = m.id " +
@@ -121,7 +121,7 @@ public class ExerciseMuscleDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, equipmentName);
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
+                while (rs.next()) {
                     ExerciseMuscle eam = new ExerciseMuscle();
                     Exercises exercise = new Exercises();
                     Muscle muscle = new Muscle();

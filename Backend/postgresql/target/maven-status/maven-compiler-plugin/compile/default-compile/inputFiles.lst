@@ -14,8 +14,8 @@ C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\DAO\WorkoutD
 C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\model\WorkoutEntries.java
 C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\DAO\ExerciseMuscleDAO.java
 C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\DAO\WorkoutEntriesDAO.java
-C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\DAO\TestDAO.java
 C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\DAO\ExerciseDAO.java
+C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\controller\ExerciseMuscleController.java
 C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\model\ExerciseMuscle.java
 C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\service\WorkoutEntriesService.java
 C:\Users\arjun\Mogym\Backend\postgresql\src\main\java\com\mogym\sql\controller\UserController.java

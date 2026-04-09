@@ -6,15 +6,11 @@ import java.sql.*;
 import jakarta.servlet.http.HttpSession;
 import com.mogym.sql.service.UserService;
 
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://127.0.0.1:5500", allowCredentials = "true")
 @RestController
 @RequestMapping("/users")
 public class UserController {
-    private final UserService service;
-
-    public UserController(UserService service) {
-        this.service = service;
-    }
+    private final UserService service = new UserService();
 
     @PostMapping("/entry")
     public void register(@RequestBody Users entry) throws SQLException {

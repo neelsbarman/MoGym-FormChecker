@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MOGYM</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61') no-repeat center center/cover;
+            height: 100vh;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.75);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 80px;
+            margin: 0;
+            letter-spacing: 5px;
+        }
+
+        h2 {
+            font-weight: 300;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .register {
+            background-color: #ff4d4d;
+        }
+
+        .signin {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .signin:hover {
+            background-color: white;
+            color: black;
+        }
+
+        .form-box {
+            margin-top: 30px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .submit-btn {
+            background-color: #ff4d4d;
+            color: white;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <h1>MOGYM</h1>
+    <h2>More Out of Every Move</h2>
+
+    <div class="buttons">
+        <button class="btn register" onclick="showRegister()">Register Now</button>
+        <button class="btn signin" onclick="showLogin()">Sign In</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="form-box">
+        <input id="loginUsername" type="text" placeholder="Username">
+        <input id="loginPassword" type="password" placeholder="Password">
+        <button class="btn submit-btn" onclick="loginUser()">Login</button>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" class="form-box">
+        <input id="name" type="text" placeholder="Enter Name">
+        <input id="username" type="text" placeholder="Username">
+        <input id="password" type="password" placeholder="Set Password">
+        <input id="confirmPassword" type="password" placeholder="Confirm Password">
+        <input id="dob" type="date">
+        <button class="btn submit-btn" onclick="registerUser()">Register</button>
+    </div>
+</div>
+
+<script>
+function showLogin() {
+    document.getElementById("loginForm").style.display = "flex";
+    document.getElementById("registerForm").style.display = "none";
+}
+
+function showRegister() {
+    document.getElementById("registerForm").style.display = "flex";
+    document.getElementById("loginForm").style.display = "none";
+}
+
+// ✅ REGISTER → THEN SHOW LOGIN FORM
+function registerUser() {
+    const username = document.getElementById("username").value.toLowerCase();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const dob = document.getElementById("dob").value;
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    const data = {
+        username: username,
+        password: password,
+        dob: dob
+    };
+
+    fetch("http://localhost:8080/users/entry", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => {
+        if (res.ok) {
+            alert("Registration successful! Please login.");
+            showLogin(); // ✅ GO TO LOGIN FORM (NOT NEW PAGE)
+        } else {
+            alert("User may already exist");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Error connecting to backend");
+    });
+}
+
+// ✅ LOGIN → GO TO MAIN PAGE
+function loginUser() {
+    const username = document.getElementById("loginUsername").value.toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const data = {
+        username: username,
+        password: password
+    };
+
+    fetch("http://localhost:8080/users/login", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    credentials: "include",   // 🔥 ADD THIS
+    body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(success => {
+        if (success) {
+            window.location.href = "mainpage.html";
+        } else {
+            alert("Invalid username or password");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Error connecting to backend");
+    });
+}
+</script>
+
+</body>
+</html>
