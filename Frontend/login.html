@@ -99,7 +99,7 @@
     <div id="loginForm" class="form-box">
         <input id="loginUsername" type="text" placeholder="Username">
         <input id="loginPassword" type="password" placeholder="Password">
-        <button class="btn submit-btn">Login</button>
+        <button class="btn submit-btn" onclick="loginUser()">Login</button>
     </div>
 
     <!-- Register Form -->
@@ -124,25 +124,25 @@ function showRegister() {
     document.getElementById("loginForm").style.display = "none";
 }
 
-// ✅ REGISTER FUNCTION (CONNECTED TO BACKEND)
+// ✅ REGISTER → THEN SHOW LOGIN FORM
 function registerUser() {
-    const username = document.getElementById("username").value;
+    const username = document.getElementById("username").value.toLowerCase();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
     const dob = document.getElementById("dob").value;
 
-    // simple validation
     if (password !== confirmPassword) {
         alert("Passwords do not match!");
         return;
     }
 
     const data = {
+        username: username,
         password: password,
         dob: dob
     };
 
-    fetch(`http://localhost:8080/users/${username}/entry`, {
+    fetch("http://localhost:8080/users/entry", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -151,10 +151,41 @@ function registerUser() {
     })
     .then(res => {
         if (res.ok) {
-            // ✅ REDIRECT AFTER SUCCESS
+            alert("Registration successful! Please login.");
+            showLogin(); // ✅ GO TO LOGIN FORM (NOT NEW PAGE)
+        } else {
+            alert("User may already exist");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Error connecting to backend");
+    });
+}
+
+// ✅ LOGIN → GO TO MAIN PAGE
+function loginUser() {
+    const username = document.getElementById("loginUsername").value.toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const data = {
+        username: username,
+        password: password
+    };
+
+    fetch("http://localhost:8080/users/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(success => {
+        if (success) {
             window.location.href = "mainpage.html";
         } else {
-            alert("Registration failed");
+            alert("Invalid username or password");
         }
     })
     .catch(err => {
