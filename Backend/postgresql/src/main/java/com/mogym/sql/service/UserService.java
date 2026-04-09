@@ -16,10 +16,12 @@ public class UserService {
         dao.insert(user);
     }
 
-    public void displayUsers() throws SQLException {
-        for (Users user : dao.getAll()) {
-            System.out.println(user.getUsername() + " - " + user.getDob());
-        }
+    public boolean checkUserExists(String name) throws SQLException {
+        return dao.checkUserExists(name);
+    }
+
+    public boolean validUser(String name, String password) throws SQLException {
+        return dao.validUser(name, password);
     }
 
     public void deleteUser(String name) throws SQLException {

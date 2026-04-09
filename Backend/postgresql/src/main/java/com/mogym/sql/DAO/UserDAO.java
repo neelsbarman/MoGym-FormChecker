@@ -18,22 +18,27 @@ public class UserDAO {
         }
     }
 
-    public List<Users> getAll() throws SQLException {
-        List<Users> list = new ArrayList<>();
-        String sql = "SELECT * FROM users";
+    public boolean checkUserExists(String username) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM users WHERE username = ?";
         try (Connection conn = DatabaseConnection.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
-            while (rs.next()) {
-                Users user = new Users();
-                user.setId(rs.getInt("id"));
-                user.setUsername(rs.getString("username"));
-                user.setPassword(rs.getString("password"));
-                user.setDob(rs.getDate("dob").toLocalDate());
-                list.add(user);
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setString(1, username);
+                try (ResultSet rs = stmt.executeQuery(sql)) {
+                    return rs.next();  
+                } 
+            }
+    }
+
+    public boolean validUser(String username, String password) throws SQLException {
+        String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, username);
+            stmt.setString(2, password);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next(); 
             }
         }
-        return list;
     }
 
     public void delete(String username) throws SQLException {
