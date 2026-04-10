@@ -32,9 +32,9 @@
             color: white;
         }
 
-        button {
-            margin: 10px 0;
-            padding: 10px;
+        button, select {
+            margin: 10px 5px 10px 0;
+            padding: 8px;
             cursor: pointer;
         }
     </style>
@@ -44,17 +44,32 @@
 
 <h2>Exercise Muscle Data</h2>
 
-<button onclick="loadAll()">Load All</button>
+<!-- ✅ NEW DROPDOWN -->
+<label for="muscleSelect">Filter by Muscle:</label>
+<select id="muscleSelect">
+    <option value="">-- Select Muscle --</option>
+    <option value="1">Chest</option>
+    <option value="2">Back</option>
+    <option value="3">Shoulders</option>
+    <option value="4">Biceps</option>
+    <option value="5">Triceps</option>
+    <option value="6">Quadriceps</option>
+    <option value="7">Hamstrings</option>
+    <option value="8">Calves</option>
+    <option value="9">Core</option>
+    <option value="10">Glutes</option>
+</select>
+
+<button onclick="filterByMuscle()">Filter</button>
+<button onclick="loadAll()">Show All</button>
 
 <table id="dataTable">
     <thead>
         <tr>
-            <th>Exercise ID</th>
             <th>Name</th>
             <th>Description</th>
             <th>Difficulty</th>
             <th>Equipment</th>
-            <th>Muscle ID</th>
             <th>Muscle Name</th>
         </tr>
     </thead>
@@ -64,6 +79,7 @@
 <script>
 const BASE_URL = "http://localhost:8080/exercise-muscle";
 
+// ✅ Load all
 function loadAll() {
     fetch(BASE_URL + "/all")
         .then(response => response.json())
@@ -71,6 +87,22 @@ function loadAll() {
         .catch(err => console.error(err));
 }
 
+// ✅ Filter by muscle
+function filterByMuscle() {
+    const muscleId = document.getElementById("muscleSelect").value;
+
+    if (!muscleId) {
+        alert("Please select a muscle");
+        return;
+    }
+
+    fetch(BASE_URL + "/muscle/" + muscleId)
+        .then(response => response.json())
+        .then(data => renderTable(data))
+        .catch(err => console.error(err));
+}
+
+// ✅ Render table
 function renderTable(data) {
     const tableBody = document.querySelector("#dataTable tbody");
     tableBody.innerHTML = "";
@@ -78,18 +110,19 @@ function renderTable(data) {
     data.forEach(item => {
         const row = `
             <tr>
-                <td>${item.exercise.id}</td>
                 <td>${item.exercise.name}</td>
                 <td>${item.exercise.description}</td>
                 <td>${item.exercise.difficulty}</td>
                 <td>${item.exercise.equipmentName}</td>
-                <td>${item.muscle.id}</td>
                 <td>${item.muscle.name}</td>
             </tr>
         `;
         tableBody.innerHTML += row;
     });
 }
+
+// optional: auto load all on start
+window.onload = loadAll;
 </script>
 
 </body>
