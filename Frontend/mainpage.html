@@ -123,7 +123,7 @@ body {
 
 <div class="container">
 
-    <!-- ✅ UPDATED SIDEBAR -->
+    <!-- Sidebar (UNCHANGED) -->
     <div class="sidebar">
 
         <p onclick="toggleUser()">👤 User</p>
@@ -131,7 +131,6 @@ body {
         <div id="userPanel" style="display:none;">
             <p><b>Username:</b> demo_user</p>            
 
-                <!-- PASSWORD SECTION -->
             <button onclick="togglePasswordInput()">Change Password</button>
 
             <div id="passwordBox" style="display:none;">
@@ -139,23 +138,39 @@ body {
                 <button onclick="changePassword()">Save Password</button>
             </div>
 
-            <!-- DELETE -->
             <button onclick="deleteAccount()" style="background:red; border:none; color:white;">
                 Delete Account
             </button>
         </div>
+
         <p onclick="goTo('plan.html')">📅 Today's Plan</p>
     </div>
 
-    <!-- Main Content (UNCHANGED) -->
+    <!-- Main Content -->
     <div class="main">
 
+        <!-- Workouts -->
         <div class="card">
             <h2>🏋 Workouts</h2>
             <p>Explore exercises, muscle groups, and proper techniques.</p>
-            <button class="view-btn" onclick="goTo('workouts.html')">View More</button>
+            <button class="view-btn" onclick="goTo('workout.html')">View More</button>
         </div>
 
+        <!-- ✅ NEW -->
+        <div class="card">
+            <h2>📄 Workout Details</h2>
+            <p>View detailed workout plans including sets, reps, and structure.</p>
+            <button class="view-btn" onclick="goTo('workout-details.html')">View More</button>
+        </div>
+
+        <!-- ✅ NEW -->
+        <div class="card">
+            <h2>💪 Exercises</h2>
+            <p>Browse exercises categorized by muscle groups.</p>
+            <button class="view-btn" onclick="goTo('exercises.html')">View More</button>
+        </div>
+
+        <!-- Existing -->
         <div class="card">
             <h2>🥗 Nutrition</h2>
             <p>Learn about diet plans, macros, and healthy eating.</p>
@@ -173,6 +188,7 @@ body {
             <p>Create and manage your workout schedule.</p>
             <button class="view-btn" onclick="goTo('planner.html')">View More</button>
         </div>
+
         <div class="card">
             <h2>🤖 Check Your Form Using AI</h2>
             <p>
@@ -189,7 +205,7 @@ body {
 
 <script>
 function logout() {
-    window.location.href = "index.html";
+    window.location.href = "login.html";
 }
 
 function goTo(page) {
@@ -199,11 +215,6 @@ function goTo(page) {
 function toggleUser() {
     let panel = document.getElementById("userPanel");
     panel.style.display = panel.style.display === "none" ? "block" : "none";
-}
-
-function toggleUsernameInput() {
-    let box = document.getElementById("usernameBox");
-    box.style.display = box.style.display === "none" ? "block" : "none";
 }
 
 function togglePasswordInput() {

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercises</title>
+</head>
+<body>
+
+<h1>Exercise List</h1>
+
+<button onclick="loadAll()">Load All</button>
+
+<h3>Filter by Muscle ID</h3>
+<input id="muscleId" type="number">
+<button onclick="getByMuscle()">Search</button>
+
+<h3>Filter by Equipment</h3>
+<input id="equipment" type="text">
+<button onclick="getByEquipment()">Search</button>
+
+<hr>
+
+<div id="results"></div>
+
+<script>
+const BASE_URL = "http://localhost:8080/exercise-muscle";
+
+// ✅ Load all exercises
+function loadAll() {
+    fetch(${BASE_URL}/all)
+        .then(res => res.json())
+        .then(data => display(data))
+        .catch(err => console.error(err));
+}
+
+// ✅ Get by muscle
+function getByMuscle() {
+    const id = document.getElementById("muscleId").value;
+
+    fetch(${BASE_URL}/muscle/${id})
+        .then(res => res.json())
+        .then(data => display(data))
+        .catch(err => console.error(err));
+}
+
+// ✅ Get by equipment
+function getByEquipment() {
+    const name = document.getElementById("equipment").value;
+
+    fetch(${BASE_URL}/equipment/${name})
+        .then(res => res.json())
+        .then(data => display(data))
+        .catch(err => console.error(err));
+}
+
+// ✅ Display results
+function display(data) {
+    const container = document.getElementById("results");
+    container.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        container.innerHTML = "<p>No results</p>";
+        return;
+    }
+
+    data.forEach(item => {
+        const div = document.createElement("div");
+        div.style.border = "1px solid black";
+        div.style.margin = "10px";
+        div.style.padding = "10px";
+
+        div.innerHTML = 
+            <p><b>Exercise ID:</b> ${item.exerciseId}</p>
+            <p><b>Muscle ID:</b> ${item.muscleId}</p>
+            <p><b>Equipment:</b> ${item.equipmentName}</p>
+        ;
+
+        container.appendChild(div);
+    });
+}
+</script>
+
+</body>
+</html>
