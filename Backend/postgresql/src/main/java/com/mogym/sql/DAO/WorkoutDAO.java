@@ -37,8 +37,9 @@ public class WorkoutDAO {
         return null;
     }
 
-    public Workout getWorkoutByUserId(int userId) throws SQLException {
+    public List<Workout> getWorkoutByUserId(int userId) throws SQLException {
         String sql = "SELECT * FROM workout WHERE user_id = ?";
+        List<Workout> workouts = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, userId);
@@ -50,10 +51,10 @@ public class WorkoutDAO {
                     workout.setDate(rs.getDate("date").toLocalDate());
                     workout.setNotes(rs.getString("notes"));
                     workout.setWorkout_type(rs.getString("workout_type"));
-                    return workout;
+                    workouts.add(workout);
                 }
             }
         }
-        return null;
+        return workouts;
     }
 }

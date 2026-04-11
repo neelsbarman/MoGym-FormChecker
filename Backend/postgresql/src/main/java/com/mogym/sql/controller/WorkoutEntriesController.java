@@ -10,8 +10,7 @@ import java.util.List;
 @RequestMapping("/workout-entries")
 public class WorkoutEntriesController {
         private final WorkoutEntriesService service = new WorkoutEntriesService();
-        public WorkoutEntriesController() {
-        }
+        
         @PostMapping("/{workoutId}/entry")
         public void addWorkoutEntry(@PathVariable int workoutId, @RequestBody WorkoutEntries entry) throws SQLException {
             service.addWorkoutEntry(workoutId, entry.getExerciseId(), entry.getSets(), entry.getReps(), entry.getWeight(), entry.getNotes());

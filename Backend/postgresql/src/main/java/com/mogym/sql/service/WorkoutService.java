@@ -1,10 +1,10 @@
 package com.mogym.sql.service;
 
 import com.mogym.sql.DAO.WorkoutDAO;
-import com.mogym.sql.DAO.WorkoutDAO;
 import com.mogym.sql.model.Workout;
 import java.time.LocalDate;
 import java.sql.SQLException;
+import java.util.List;
 
 public class WorkoutService {
     private WorkoutDAO dao = new WorkoutDAO();
@@ -18,4 +18,7 @@ public class WorkoutService {
         dao.insertWorkout(workout);
     }
 
+    public List<Workout> getWorkoutByUserId(int userId) throws SQLException {
+        return dao.getWorkoutByUserId(userId);
+    }
 }
