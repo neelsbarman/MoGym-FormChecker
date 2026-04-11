@@ -31,8 +31,9 @@ public class UserController {
         }
     }
 
-    @DeleteMapping("/{username}")
-    public void deleteUser(@PathVariable String username) throws SQLException {
+    @DeleteMapping("/deleteUser")
+    public void deleteUser(HttpSession session) throws SQLException {
+        String username = (String) session.getAttribute("username");
         service.deleteUser(username);
     }
 }

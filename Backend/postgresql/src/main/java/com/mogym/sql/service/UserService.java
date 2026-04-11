@@ -27,4 +27,8 @@ public class UserService {
     public void deleteUser(String name) throws SQLException {
         dao.delete(name);
     }
+
+    public int getUserIdbyUsername(String username) throws SQLException {
+        return dao.getUserIdByUsername(username);
+    }
 }
