@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public class Workout {
     private int id; 
     private int userId;
-    LocalDate date;
+    LocalDate workout_date;
     String notes;
     String workout_type;
 
@@ -26,11 +26,11 @@ public class Workout {
     }
 
     public LocalDate getDate() {
-        return date;
+        return workout_date;
     }
 
-    public void setDate(LocalDate date) {
-        this.date = date;
+    public void setDate(LocalDate workout_date) {
+        this.workout_date = workout_date;
     }
 
     public String getNotes() {

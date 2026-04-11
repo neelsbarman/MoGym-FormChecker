@@ -19,6 +19,15 @@ public class WorkoutEntriesDAO {
             stmt.executeUpdate();
         }
     }
+
+    public void deleteWorkoutEntry(int entryId) throws SQLException {
+        String sql = "DELETE FROM workout_entries WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, entryId);
+            stmt.executeUpdate();
+        }
+    }
     public List<WorkoutEntries> getWorkoutEntriesByWorkoutId(int workoutId) throws SQLException {
         List<WorkoutEntries> entries = new ArrayList<>();
         String sql = "SELECT * FROM workout_entries WHERE workout_id = ?";

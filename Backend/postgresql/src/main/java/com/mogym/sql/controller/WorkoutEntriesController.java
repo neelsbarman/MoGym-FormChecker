@@ -16,8 +16,15 @@ public class WorkoutEntriesController {
             service.addWorkoutEntry(workoutId, entry.getExerciseId(), entry.getSets(), entry.getReps(), entry.getWeight(), entry.getNotes());
         }
         
+        @DeleteMapping("/entry/{entryId}")
+        public void deleteWorkoutEntry(@PathVariable int entryId) throws SQLException {
+            service.deleteWorkoutEntry(entryId);
+        }
+
         @GetMapping("/{workoutId}/entries")
         public List<WorkoutEntries> getWorkoutEntriesByWorkoutId(@PathVariable int workoutId) throws SQLException {
             return service.getWorkoutEntriesByWorkoutId(workoutId);
         }
+
+
 }

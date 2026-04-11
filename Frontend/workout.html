@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        .workout {
+            background: white;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+        .delete-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Workout Tracker</h1>
+
+<h3>Add Workout</h3>
+<input type="date" id="date">
+<input type="text" id="type" placeholder="Workout Type">
+<input type="text" id="notes" placeholder="Notes">
+<button onclick="addWorkout()">Add</button>
+
+<h3>Your Workouts</h3>
+<button onclick="loadWorkouts()">Refresh</button>
+
+<div id="workouts"></div>
+
+<script>
+    const API_URL = "http://localhost:8080/workouts";
+
+    async function addWorkout() {
+        const workout = {
+            date: document.getElementById("date").value,
+            notes: document.getElementById("notes").value,
+            workout_type: document.getElementById("type").value,
+            userId: 0 // backend uses session, but required in model
+        };
+
+        await fetch(`${API_URL}/add`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(workout),
+            credentials: "include" // important for session
+        });
+
+        loadWorkouts();
+    }
+
+    async function loadWorkouts() {
+        const res = await fetch(`${API_URL}/getWorkouts`, {
+            credentials: "include"
+        });
+
+        const data = await res.json();
+        const container = document.getElementById("workouts");
+        container.innerHTML = "";
+
+        data.forEach(w => {
+            const div = document.createElement("div");
+            div.className = "workout";
+
+            div.innerHTML = `
+                <b>Date:</b> ${w.date} <br>
+                <b>Type:</b> ${w.workout_type} <br>
+                <b>Notes:</b> ${w.notes} <br>
+
+                <button onclick="openWorkout(${w.id})">Open</button>
+                <button class="delete-btn" onclick="deleteWorkout(${w.id})">Delete</button>
+            `;
+
+            container.appendChild(div);
+        });
+    }
+
+    async function deleteWorkout(id) {
+        await fetch(`${API_URL}/delete/${id}`, {
+            method: "DELETE"
+        });
+
+        loadWorkouts();
+    }
+
+    function openWorkout(id) {
+    window.location.href = `workout-details.html?workoutId=${id}`;
+    }
+
+    // Load on page start
+    loadWorkouts();
+</script>
+
+</body>
+</html>

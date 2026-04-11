@@ -37,6 +37,15 @@ public class WorkoutDAO {
         return null;
     }
 
+    public void deleteWorkout(int workoutId) throws SQLException {
+        String sql = "DELETE FROM workout WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, workoutId);
+            stmt.executeUpdate();
+        }
+    }
+
     public List<Workout> getWorkoutByUserId(int userId) throws SQLException {
         String sql = "SELECT * FROM workout WHERE user_id = ?";
         List<Workout> workouts = new ArrayList<>();
@@ -44,7 +53,7 @@ public class WorkoutDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, userId);
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
+                while (rs.next()) {
                     Workout workout = new Workout();
                     workout.setId(rs.getInt("id"));
                     workout.setUserId(rs.getInt("user_id"));

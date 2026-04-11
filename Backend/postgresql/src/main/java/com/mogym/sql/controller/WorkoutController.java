@@ -20,6 +20,11 @@ public class WorkoutController {
         service.addWorkout(workout.getUserId(), workout.getDate(), workout.getNotes(), workout.getWorkout_type());
     }
 
+    @DeleteMapping("/delete/{workoutId}")
+    public void deleteWorkout(@PathVariable int workoutId) throws SQLException {
+        service.deleteWorkout(workoutId);
+    }
+
     @GetMapping("/getWorkouts")
     public List<Workout> getWorkoutById(HttpSession session) throws SQLException {
         String username = (String) session.getAttribute("username");

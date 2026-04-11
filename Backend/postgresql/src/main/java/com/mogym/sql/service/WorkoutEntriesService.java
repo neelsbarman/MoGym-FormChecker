@@ -19,12 +19,9 @@ public class WorkoutEntriesService {
         dao.insertWorkoutEntry(entry);
     }
 
-    /*public void addWorkoutEntries(int workoutId, List<WorkoutEntries> entries) throws SQLException {
-        for (WorkoutEntries entry : entries) {
-            entry.setWorkoutId(workoutId);
-            dao.insertWorkoutEntry(entry);
-        }
-    }*/
+    public void deleteWorkoutEntry(int entryId) throws SQLException {
+        dao.deleteWorkoutEntry(entryId);
+    }
 
     public List<WorkoutEntries> getWorkoutEntriesByWorkoutId(int workoutId) throws SQLException {
         return dao.getWorkoutEntriesByWorkoutId(workoutId);

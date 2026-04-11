@@ -18,6 +18,10 @@ public class WorkoutService {
         dao.insertWorkout(workout);
     }
 
+    public void deleteWorkout(int workoutId) throws SQLException {
+        dao.deleteWorkout(workoutId);
+    }
+
     public List<Workout> getWorkoutByUserId(int userId) throws SQLException {
         return dao.getWorkoutByUserId(userId);
     }

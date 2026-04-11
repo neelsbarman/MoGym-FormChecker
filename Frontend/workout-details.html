@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout Details</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        input, button, select {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .entry {
+            background: white;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        .delete-btn {
+            background-color: red;
+            color: white;
+            border: none;
+        }
+
+        /* Modal */
+        #exerciseModal {
+            display: none;
+            position: fixed;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 70%;
+            overflow: auto;
+            background: white;
+            border: 2px solid #333;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Workout Entries</h1>
+
+<!-- 🔹 Add Entry -->
+<h3>Add Entry</h3>
+
+<button onclick="openExerciseSelector()">Select Exercise</button>
+<input type="hidden" id="exerciseId">
+<span id="selectedExercise" style="font-weight:bold;"></span>
+<br>
+
+<input type="number" id="sets" placeholder="Sets">
+<input type="number" id="reps" placeholder="Reps">
+<input type="number" id="weight" placeholder="Weight">
+<input type="text" id="notes" placeholder="Notes">
+
+<button onclick="addEntry()">Add Entry</button>
+
+<!-- 🔹 Entries List -->
+<h3>Entries</h3>
+<button onclick="loadEntries()">Refresh</button>
+
+<div id="entries"></div>
+
+<!-- 🔹 Exercise Modal -->
+<div id="exerciseModal">
+    <h3>Select Exercise</h3>
+
+    <select id="muscleSelect">
+        <option value="">-- Select Muscle --</option>
+        <option value="1">Chest</option>
+        <option value="2">Back</option>
+        <option value="3">Shoulders</option>
+        <option value="4">Biceps</option>
+        <option value="5">Triceps</option>
+        <option value="6">Quadriceps</option>
+        <option value="7">Hamstrings</option>
+        <option value="8">Calves</option>
+        <option value="9">Core</option>
+        <option value="10">Glutes</option>
+    </select>
+
+    <button onclick="filterExercises()">Filter</button>
+    <button onclick="loadExercises()">Show All</button>
+    <button onclick="closeModal()">Close</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Muscle</th>
+                <th>Select</th>
+            </tr>
+        </thead>
+        <tbody id="exerciseTable"></tbody>
+    </table>
+</div>
+
+<script>
+    const API_URL = "http://localhost:8080/workout-entries";
+    const EX_API = "http://localhost:8080/exercise-muscle";
+
+    // 🔹 Get workoutId from URL
+    const params = new URLSearchParams(window.location.search);
+    const workoutId = params.get("workoutId");
+
+    // =========================
+    // ENTRY FUNCTIONS
+    // =========================
+
+    async function addEntry() {
+        const exerciseId = document.getElementById("exerciseId").value;
+
+        if (!exerciseId) {
+            alert("Please select an exercise");
+            return;
+        }
+
+        const entry = {
+            exerciseId: parseInt(exerciseId),
+            sets: parseInt(document.getElementById("sets").value),
+            reps: parseInt(document.getElementById("reps").value),
+            weight: parseFloat(document.getElementById("weight").value),
+            notes: document.getElementById("notes").value
+        };
+
+        await fetch(`${API_URL}/${workoutId}/entry`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(entry)
+        });
+
+        clearForm();
+        loadEntries();
+    }
+
+    function clearForm() {
+        document.getElementById("sets").value = "";
+        document.getElementById("reps").value = "";
+        document.getElementById("weight").value = "";
+        document.getElementById("notes").value = "";
+        document.getElementById("exerciseId").value = "";
+        document.getElementById("selectedExercise").innerText = "";
+    }
+
+    async function loadEntries() {
+        const res = await fetch(`${API_URL}/${workoutId}/entries`);
+        const data = await res.json();
+
+        const container = document.getElementById("entries");
+        container.innerHTML = "";
+
+        data.forEach(e => {
+            const div = document.createElement("div");
+            div.className = "entry";
+
+            div.innerHTML = `
+                <b>Exercise ID:</b> ${e.exerciseId} <br>
+                <b>Sets:</b> ${e.sets} <br>
+                <b>Reps:</b> ${e.reps} <br>
+                <b>Weight:</b> ${e.weight} <br>
+                <b>Notes:</b> ${e.notes} <br>
+                <button class="delete-btn" onclick="deleteEntry(${e.id})">Delete</button>
+            `;
+
+            container.appendChild(div);
+        });
+    }
+
+    async function deleteEntry(id) {
+        await fetch(`${API_URL}/entry/${id}`, {
+            method: "DELETE"
+        });
+
+        loadEntries();
+    }
+
+    // =========================
+    // MODAL FUNCTIONS
+    // =========================
+
+    function openExerciseSelector() {
+        document.getElementById("exerciseModal").style.display = "block";
+        loadExercises();
+    }
+
+    function closeModal() {
+        document.getElementById("exerciseModal").style.display = "none";
+    }
+
+    function loadExercises() {
+        fetch(EX_API + "/all")
+            .then(res => res.json())
+            .then(data => renderExercises(data));
+    }
+
+    function filterExercises() {
+        const muscleId = document.getElementById("muscleSelect").value;
+
+        if (!muscleId) {
+            alert("Select a muscle");
+            return;
+        }
+
+        fetch(EX_API + "/muscle/" + muscleId)
+            .then(res => res.json())
+            .then(data => renderExercises(data));
+    }
+
+    function renderExercises(data) {
+        const table = document.getElementById("exerciseTable");
+        table.innerHTML = "";
+
+        data.forEach(item => {
+            const row = `
+                <tr>
+                    <td>${item.exercise.name}</td>
+                    <td>${item.muscle.name}</td>
+                    <td>
+                        <button onclick="selectExercise(${item.exercise.id}, '${item.exercise.name}')">
+                            Select
+                        </button>
+                    </td>
+                </tr>
+            `;
+            table.innerHTML += row;
+        });
+    }
+
+    function selectExercise(id, name) {
+        document.getElementById("exerciseId").value = id;
+        document.getElementById("selectedExercise").innerText = "Selected: " + name;
+        closeModal();
+    }
+
+    // Load entries on page load
+    loadEntries();
+</script>
+
+</body>
+</html>
