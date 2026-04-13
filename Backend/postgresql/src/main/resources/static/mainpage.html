@@ -129,7 +129,7 @@ body {
         <p onclick="toggleUser()">👤 User</p>
 
         <div id="userPanel" style="display:none;">
-            <p><b>Username:</b> demo_user</p>            
+            <p><b>Username:</b> <span id="displayUsername">Loading...</span></p>            
 
                 <!-- PASSWORD SECTION -->
             <button onclick="togglePasswordInput()">Change Password</button>
@@ -144,7 +144,6 @@ body {
                 Delete Account
             </button>
         </div>
-        <p onclick="goTo('todaysplan.html')">📅 Today's Plan</p>
     </div>
 
     <!-- Main Content (UNCHANGED) -->
@@ -177,6 +176,24 @@ body {
 </div>
 
 <script>
+// Fetch and display the current user's username
+function loadUsername() {
+    fetch("http://localhost:8080/users/current", {
+        credentials: "include"
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("displayUsername").textContent = data.username || "User";
+    })
+    .catch(error => {
+        console.error("Error loading username:", error);
+        document.getElementById("displayUsername").textContent = "User";
+    });
+}
+
+// Load username when page loads
+window.addEventListener('load', loadUsername);
+
 function logout() {
     fetch("http://localhost:8080/users/logout", {
         method: "POST",
