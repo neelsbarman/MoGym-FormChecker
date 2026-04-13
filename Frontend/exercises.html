@@ -1,85 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Exercise Muscle Viewer</title>
+<meta charset="UTF-8">
+<title>Exercise Viewer</title>
 
-    <style>
-        body {
-            font-family: Arial;
-            padding: 20px;
-            background: #f5f5f5;
-        }
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: white;
+}
 
-        h2 {
-            text-align: center;
-        }
+/* Navbar */
+.navbar {
+    background: #000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            background: white;
-        }
+.navbar h1 {
+    color: #ff4d4d;
+    margin: 0;
+}
 
-        th, td {
-            padding: 10px;
-            border: 1px solid #ccc;
-            text-align: left;
-        }
+.navbar button {
+    background: #ff4d4d;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
 
-        th {
-            background: #333;
-            color: white;
-        }
+.container {
+    display: flex;
+}
 
-        button, select {
-            margin: 10px 5px 10px 0;
-            padding: 8px;
-            cursor: pointer;
-        }
-    </style>
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #1a1a1a;
+    height: calc(100vh - 60px);
+    padding: 20px;
+}
+
+.sidebar p {
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.sidebar p:hover {
+    color: #ff4d4d;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* Controls */
+select, button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+.filter-btn {
+    background: #ff4d4d;
+    color: white;
+}
+
+/* Table */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #444;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #2a2a2a;
+}
+</style>
 </head>
 
 <body>
 
-<h2>Exercise Muscle Data</h2>
+<!-- Navbar -->
+<div class="navbar">
+    <h1>MOGYM</h1>
+    <button onclick="logout()">Logout</button>
+</div>
 
-<!-- ✅ NEW DROPDOWN -->
-<label for="muscleSelect">Filter by Muscle:</label>
-<select id="muscleSelect">
-    <option value="">-- Select Muscle --</option>
-    <option value="1">Chest</option>
-    <option value="2">Back</option>
-    <option value="3">Shoulders</option>
-    <option value="4">Biceps</option>
-    <option value="5">Triceps</option>
-    <option value="6">Quadriceps</option>
-    <option value="7">Hamstrings</option>
-    <option value="8">Calves</option>
-    <option value="9">Core</option>
-    <option value="10">Glutes</option>
-</select>
+<div class="container">
 
-<button onclick="filterByMuscle()">Filter</button>
-<button onclick="loadAll()">Show All</button>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <p onclick="goTo('dashboard.html')">🏠 Dashboard</p>
+        <p onclick="goTo('workout.html')">🏋 Workouts</p>
+    </div>
 
-<table id="dataTable">
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Difficulty</th>
-            <th>Equipment</th>
-            <th>Muscle Name</th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
+    <!-- Main -->
+    <div class="main">
+
+        <div class="card">
+            <h2>💪 Exercise Muscle Data</h2>
+
+            <label for="muscleSelect">Filter by Muscle:</label>
+            <select id="muscleSelect">
+                <option value="">-- Select Muscle --</option>
+                <option value="1">Chest</option>
+                <option value="2">Back</option>
+                <option value="3">Shoulders</option>
+                <option value="4">Biceps</option>
+                <option value="5">Triceps</option>
+                <option value="6">Quadriceps</option>
+                <option value="7">Hamstrings</option>
+                <option value="8">Calves</option>
+                <option value="9">Core</option>
+                <option value="10">Glutes</option>
+                <option value="11">Forearms</option>
+            </select>
+
+            <button class="filter-btn" onclick="filterByMuscle()">Filter</button>
+            <button onclick="loadAll()">Show All</button>
+
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Difficulty</th>
+                        <th>Equipment</th>
+                        <th>Muscle Name</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
 
 <script>
 const BASE_URL = "http://localhost:8080/exercise-muscle";
 
-// ✅ Load all
+function logout() {
+    window.location.href = "login.html";
+}
+
+function goTo(page) {
+    window.location.href = page;
+}
+
 function loadAll() {
     fetch(BASE_URL + "/all")
         .then(response => response.json())
@@ -87,7 +185,6 @@ function loadAll() {
         .catch(err => console.error(err));
 }
 
-// ✅ Filter by muscle
 function filterByMuscle() {
     const muscleId = document.getElementById("muscleSelect").value;
 
@@ -102,7 +199,6 @@ function filterByMuscle() {
         .catch(err => console.error(err));
 }
 
-// ✅ Render table
 function renderTable(data) {
     const tableBody = document.querySelector("#dataTable tbody");
     tableBody.innerHTML = "";
@@ -121,7 +217,6 @@ function renderTable(data) {
     });
 }
 
-// optional: auto load all on start
 window.onload = loadAll;
 </script>
 
