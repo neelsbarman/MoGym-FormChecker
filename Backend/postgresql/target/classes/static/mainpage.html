@@ -144,7 +144,7 @@ body {
                 Delete Account
             </button>
         </div>
-        <p onclick="goTo('plan.html')">📅 Today's Plan</p>
+        <p onclick="goTo('todaysplan.html')">📅 Today's Plan</p>
     </div>
 
     <!-- Main Content (UNCHANGED) -->
@@ -153,7 +153,7 @@ body {
         <div class="card">
             <h2>🏋 Workouts</h2>
             <p>Explore exercises, muscle groups, and proper techniques.</p>
-            <button class="view-btn" onclick="goTo('workouts.html')">View More</button>
+            <button class="view-btn" onclick="goTo('workout.html')">View More</button>
         </div>
 
         <div class="card">
@@ -162,17 +162,6 @@ body {
             <button class="view-btn" onclick="goTo('nutrition.html')">View More</button>
         </div>
 
-        <div class="card">
-            <h2>📊 Progress</h2>
-            <p>Track your lifts, reps, and improvement over time.</p>
-            <button class="view-btn" onclick="goTo('progress.html')">View More</button>
-        </div>
-
-        <div class="card">
-            <h2>📅 Planner</h2>
-            <p>Create and manage your workout schedule.</p>
-            <button class="view-btn" onclick="goTo('planner.html')">View More</button>
-        </div>
         <div class="card">
             <h2>🤖 Check Your Form Using AI</h2>
             <p>
@@ -189,7 +178,12 @@ body {
 
 <script>
 function logout() {
-    window.location.href = "index.html";
+    fetch("http://localhost:8080/users/logout", {
+        method: "POST",
+        credentials: "include"
+    }).then(() => {
+        window.location.href = "login.html";
+    });
 }
 
 function goTo(page) {

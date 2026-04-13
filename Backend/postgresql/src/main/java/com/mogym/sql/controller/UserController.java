@@ -6,7 +6,6 @@ import java.sql.*;
 import jakarta.servlet.http.HttpSession;
 import com.mogym.sql.service.UserService;
 
-@CrossOrigin(origins = "http://127.0.0.1:5500", allowCredentials = "true")
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -35,5 +34,10 @@ public class UserController {
     public void deleteUser(HttpSession session) throws SQLException {
         String username = (String) session.getAttribute("username");
         service.deleteUser(username);
+    }
+
+    @PostMapping("/logout")
+    public void logout(HttpSession session) {
+        session.invalidate();
     }
 }

@@ -26,7 +26,7 @@ const BASE_URL = "http://localhost:8080/exercise-muscle";
 
 // ✅ Load all exercises
 function loadAll() {
-    fetch(${BASE_URL}/all)
+    fetch(`${BASE_URL}/all`)
         .then(res => res.json())
         .then(data => display(data))
         .catch(err => console.error(err));
@@ -36,7 +36,7 @@ function loadAll() {
 function getByMuscle() {
     const id = document.getElementById("muscleId").value;
 
-    fetch(${BASE_URL}/muscle/${id})
+    fetch(`${BASE_URL}/muscle/${id}`)
         .then(res => res.json())
         .then(data => display(data))
         .catch(err => console.error(err));
@@ -46,7 +46,7 @@ function getByMuscle() {
 function getByEquipment() {
     const name = document.getElementById("equipment").value;
 
-    fetch(${BASE_URL}/equipment/${name})
+    fetch(`${BASE_URL}/equipment/${name}`)
         .then(res => res.json())
         .then(data => display(data))
         .catch(err => console.error(err));
@@ -68,11 +68,11 @@ function display(data) {
         div.style.margin = "10px";
         div.style.padding = "10px";
 
-        div.innerHTML = 
+        div.innerHTML = `
             <p><b>Exercise ID:</b> ${item.exerciseId}</p>
             <p><b>Muscle ID:</b> ${item.muscleId}</p>
             <p><b>Equipment:</b> ${item.equipmentName}</p>
-        ;
+        `;
 
         container.appendChild(div);
     });

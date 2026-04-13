@@ -7,7 +7,7 @@ import java.util.*;
 
 public class WorkoutDAO {
     public void insertWorkout(Workout workout) throws SQLException {
-        String sql = "INSERT INTO workout (user_id, date, notes, workout_type) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO workout (userid, workout_date, notes, workout_type) VALUES (?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, workout.getUserId());
@@ -26,8 +26,8 @@ public class WorkoutDAO {
                 if (rs.next()) {
                     Workout workout = new Workout();
                     workout.setId(rs.getInt("id"));
-                    workout.setUserId(rs.getInt("user_id"));
-                    workout.setDate(rs.getDate("date").toLocalDate());
+                    workout.setUserId(rs.getInt("userid"));
+                    workout.setDate(rs.getDate("workout_date").toLocalDate());
                     workout.setNotes(rs.getString("notes"));
                     workout.setWorkout_type(rs.getString("workout_type"));
                     return workout;
@@ -47,7 +47,7 @@ public class WorkoutDAO {
     }
 
     public List<Workout> getWorkoutByUserId(int userId) throws SQLException {
-        String sql = "SELECT * FROM workout WHERE user_id = ?";
+        String sql = "SELECT * FROM workout WHERE userid = ?";
         List<Workout> workouts = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -56,8 +56,8 @@ public class WorkoutDAO {
                 while (rs.next()) {
                     Workout workout = new Workout();
                     workout.setId(rs.getInt("id"));
-                    workout.setUserId(rs.getInt("user_id"));
-                    workout.setDate(rs.getDate("date").toLocalDate());
+                    workout.setUserId(rs.getInt("userid"));
+                    workout.setDate(rs.getDate("workout_date").toLocalDate());
                     workout.setNotes(rs.getString("notes"));
                     workout.setWorkout_type(rs.getString("workout_type"));
                     workouts.add(workout);

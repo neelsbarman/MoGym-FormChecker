@@ -43,11 +43,16 @@ th, td {
 
 th {
     background: #1e1e1e;
+    cursor: pointer;
+}
+
+th:hover {
+    background: #333;
 }
 
 /* Section */
 .section {
-    margin-top: 40px;
+    margin-bottom: 40px;
 }
 
 /* Cards */
@@ -56,6 +61,28 @@ th {
     padding: 15px;
     border-radius: 10px;
     margin-bottom: 10px;
+}
+
+/* Sort Buttons */
+.sort-buttons {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sort-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.sort-btn:hover {
+    background: #ff3333;
 }
 </style>
 </head>
@@ -67,22 +94,6 @@ th {
 </div>
 
 <div class="container">
-
-    <h2>🍽 Nutrition Database</h2>
-
-    <table id="nutritionTable">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Food</th>
-                <th>Protein</th>
-                <th>Carbs</th>
-                <th>Fats</th>
-                <th>Calories</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
 
     <!-- Recommended Section -->
     <div class="section">
@@ -117,40 +128,94 @@ th {
             Protein: 8g (per cup)<br>
             Recommended: Daily
         </div>
-
     </div>
+
+    <h2>🍽 Nutrition Database</h2>
+
+    <div class="sort-buttons">
+        <button class="sort-btn" onclick="sortTable('protein')">↑↓ Sort by Protein</button>
+        <button class="sort-btn" onclick="sortTable('carbohydrates')">↑↓ Sort by Carbs</button>
+        <button class="sort-btn" onclick="sortTable('fat')">↑↓ Sort by Fats</button>
+        <button class="sort-btn" onclick="sortTable('calories')">↑↓ Sort by Calories</button>
+    </div>
+
+    <table id="nutritionTable">
+        <thead>
+            <tr>
+                <th>Food</th>
+                <th>Category</th>
+                <th>Protein (g)</th>
+                <th>Carbs (g)</th>
+                <th>Fats (g)</th>
+                <th>Calories</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
 
 </div>
 
 <script>
-// Dataset
-const foods = [
-  {id:1,name:"Chicken Breast",protein:31,carbs:0,fats:3.6,calories:165},
-  {id:2,name:"Egg",protein:6,carbs:0.6,fats:5,calories:70},
-  {id:3,name:"Brown Rice",protein:2.6,carbs:23,fats:0.9,calories:111},
-  {id:4,name:"Banana",protein:1.3,carbs:27,fats:0.3,calories:105},
-  {id:5,name:"Oats",protein:13,carbs:66,fats:7,calories:389},
-  {id:6,name:"Milk",protein:8,carbs:12,fats:5,calories:103},
-  {id:7,name:"Almonds",protein:6,carbs:6,fats:14,calories:164},
-  {id:8,name:"Broccoli",protein:2.8,carbs:7,fats:0.4,calories:34},
-  {id:9,name:"Salmon",protein:25,carbs:0,fats:13,calories:208},
-  {id:10,name:"Apple",protein:0.5,carbs:25,fats:0.3,calories:95}
-];
+const API_URL = "http://localhost:8080/nutrition";
+let nutritionData = [];
+let sortDirection = {};
 
-// Load table
-const table = document.querySelector("#nutritionTable tbody");
+// Load nutrition data from API
+async function loadNutrition() {
+    try {
+        const res = await fetch(`${API_URL}/all`);
+        const data = await res.json();
+        nutritionData = data;
+        displayTable(nutritionData);
+    } catch (error) {
+        console.error("Error loading nutrition data:", error);
+        alert("Error loading nutrition data");
+    }
+}
 
-foods.forEach(food => {
-    let row = `<tr>
-        <td>${food.id}</td>
-        <td>${food.name}</td>
-        <td>${food.protein}g</td>
-        <td>${food.carbs}g</td>
-        <td>${food.fats}g</td>
-        <td>${food.calories}</td>
-    </tr>`;
-    table.innerHTML += row;
-});
+// Display table with data
+function displayTable(data) {
+    const table = document.querySelector("#nutritionTable tbody");
+    table.innerHTML = "";
+    
+    data.forEach(nutrition => {
+        let row = `<tr>
+            <td>${nutrition.foodItem}</td>
+            <td>${nutrition.category}</td>
+            <td>${nutrition.protein.toFixed(2)}g</td>
+            <td>${nutrition.carbohydrates.toFixed(2)}g</td>
+            <td>${nutrition.fat.toFixed(2)}g</td>
+            <td>${nutrition.calories.toFixed(2)}</td>
+        </tr>`;
+        table.innerHTML += row;
+    });
+}
+
+// Sort table by property
+function sortTable(property) {
+    // Toggle sort direction
+    if (sortDirection[property] === 'asc') {
+        sortDirection[property] = 'desc';
+    } else {
+        sortDirection[property] = 'asc';
+    }
+    
+    const sortedData = [...nutritionData].sort((a, b) => {
+        const valueA = a[property];
+        const valueB = b[property];
+        
+        if (sortDirection[property] === 'asc') {
+            return valueA - valueB;
+        } else {
+            return valueB - valueA;
+        }
+    });
+    
+    displayTable(sortedData);
+}
+
+// Load data when page loads
+loadNutrition();
 </script>
 
 </body>

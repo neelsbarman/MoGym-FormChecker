@@ -122,8 +122,8 @@ button {
 
     <!-- Sidebar -->
     <div class="sidebar">
-        <p onclick="goTo('dashboard.html')">🏠 Dashboard</p>
-        <p onclick="goTo('plan.html')">📅 Today's Plan</p>
+        <p onclick="goTo('mainpage.html')">🏠 Dashboard</p>
+        <p onclick="goTo('todaysplan.html')">📅 Today's Plan</p>
     </div>
 
     <!-- Main -->
@@ -151,7 +151,12 @@ button {
 const API_URL = "http://localhost:8080/workouts";
 
 function logout() {
-    window.location.href = "login.html";
+    fetch("http://localhost:8080/users/logout", {
+        method: "POST",
+        credentials: "include"
+    }).then(() => {
+        window.location.href = "login.html";
+    });
 }
 
 function goTo(page) {
@@ -159,21 +164,42 @@ function goTo(page) {
 }
 
 async function addWorkout() {
+    const date = document.getElementById("date").value;
+    const type = document.getElementById("type").value;
+    const notes = document.getElementById("notes").value;
+
+    if (!date || !type) {
+        alert("Please fill in Date and Workout Type");
+        return;
+    }
+
     const workout = {
-        date: document.getElementById("date").value,
-        notes: document.getElementById("notes").value,
-        workout_type: document.getElementById("type").value,
-        userId: 0
+        date: date,
+        notes: notes,
+        workout_type: type
     };
 
-    await fetch(`${API_URL}/add`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(workout),
-        credentials: "include"
-    });
+    try {
+        const res = await fetch(`${API_URL}/add`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(workout),
+            credentials: "include"
+        });
 
-    loadWorkouts();
+        if (res.ok) {
+            document.getElementById("date").value = "";
+            document.getElementById("type").value = "";
+            document.getElementById("notes").value = "";
+            alert("Workout added successfully!");
+            loadWorkouts();
+        } else {
+            alert("Error adding workout. Status: " + res.status);
+        }
+    } catch (error) {
+        alert("Error: " + error.message);
+        console.error(error);
+    }
 }
 
 async function loadWorkouts() {

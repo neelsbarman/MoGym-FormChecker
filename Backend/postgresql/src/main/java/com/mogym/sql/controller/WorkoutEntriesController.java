@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:8080", allowCredentials = "true")
 @RequestMapping("/workout-entries")
 public class WorkoutEntriesController {
         private final WorkoutEntriesService service = new WorkoutEntriesService();

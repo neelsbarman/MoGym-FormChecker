@@ -143,7 +143,7 @@ body {
             </button>
         </div>
 
-        <p onclick="goTo('plan.html')">📅 Today's Plan</p>
+        <p onclick="goTo('todaysplan.html')">📅 Today's Plan</p>
     </div>
 
     <!-- Main Content -->
@@ -189,7 +189,12 @@ body {
 
 <script>
 function logout() {
-    window.location.href = "login.html";
+    fetch("http://localhost:8080/users/logout", {
+        method: "POST",
+        credentials: "include"
+    }).then(() => {
+        window.location.href = "login.html";
+    });
 }
 
 function goTo(page) {

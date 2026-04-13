@@ -148,7 +148,7 @@ th {
 
     <!-- Sidebar -->
     <div class="sidebar">
-        <p onclick="goTo('dashboard.html')">🏠 Dashboard</p>
+        <p onclick="goTo('mainpage.html')">🏠 Dashboard</p>
         <p onclick="goTo('workout.html')">🏋 Workouts</p>
     </div>
 
@@ -219,7 +219,12 @@ const API_URL = "http://localhost:8080/workout-entries";
 const EX_API = "http://localhost:8080/exercise-muscle";
 
 function logout() {
-    window.location.href = "login.html";
+    fetch("http://localhost:8080/users/logout", {
+        method: "POST",
+        credentials: "include"
+    }).then(() => {
+        window.location.href = "login.html";
+    });
 }
 
 function goTo(page) {
@@ -271,12 +276,17 @@ async function loadEntries() {
     const container = document.getElementById("entries");
     container.innerHTML = "";
 
-    data.forEach(e => {
+    for (const e of data) {
+        // Fetch exercise name
+        const exerciseRes = await fetch(`${EX_API}/exercise/${e.exerciseId}`);
+        const exerciseData = await exerciseRes.json();
+        const exerciseName = exerciseData?.exercise?.name || "Unknown Exercise";
+
         const div = document.createElement("div");
         div.className = "entry";
 
         div.innerHTML = `
-            <b>Exercise ID:</b> ${e.exerciseId} <br>
+            <b>Exercise:</b> ${exerciseName} <br>
             <b>Sets:</b> ${e.sets} <br>
             <b>Reps:</b> ${e.reps} <br>
             <b>Weight:</b> ${e.weight} <br>
@@ -285,7 +295,7 @@ async function loadEntries() {
         `;
 
         container.appendChild(div);
-    });
+    }
 }
 
 async function deleteEntry(id) {

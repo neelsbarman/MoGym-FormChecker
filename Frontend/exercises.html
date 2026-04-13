@@ -121,7 +121,7 @@ tr:nth-child(even) {
 
     <!-- Sidebar -->
     <div class="sidebar">
-        <p onclick="goTo('dashboard.html')">🏠 Dashboard</p>
+        <p onclick="goTo('mainpage.html')">🏠 Dashboard</p>
         <p onclick="goTo('workout.html')">🏋 Workouts</p>
     </div>
 
@@ -171,7 +171,12 @@ tr:nth-child(even) {
 const BASE_URL = "http://localhost:8080/exercise-muscle";
 
 function logout() {
-    window.location.href = "login.html";
+    fetch("http://localhost:8080/users/logout", {
+        method: "POST",
+        credentials: "include"
+    }).then(() => {
+        window.location.href = "login.html";
+    });
 }
 
 function goTo(page) {
