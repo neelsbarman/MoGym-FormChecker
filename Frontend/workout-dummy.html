@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout Tracker (Dummy)</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        h1 { color: #333; }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        .workout {
+            background: white;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+        .delete-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .edit-btn {
+            background-color: orange;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Workout Tracker (Dummy Data)</h1>
+
+<h3>Add Workout</h3>
+<input type="date" id="date">
+<input type="text" id="type" placeholder="Workout Type">
+<input type="text" id="notes" placeholder="Notes">
+<button onclick="addWorkout()">Add</button>
+<button onclick="addDummyData()">Add Dummy Data</button>
+
+<h3>Your Workouts</h3>
+<button onclick="loadWorkouts()">Refresh</button>
+
+<div id="workouts"></div>
+
+<script>
+    function getWorkouts() {
+        return JSON.parse(localStorage.getItem("workouts")) || [];
+    }
+
+    function saveWorkouts(workouts) {
+        localStorage.setItem("workouts", JSON.stringify(workouts));
+    }
+
+    function addWorkout() {
+        const workouts = getWorkouts();
+
+        const workout = {
+            id: Date.now(),
+            date: document.getElementById("date").value,
+            workout_type: document.getElementById("type").value,
+            notes: document.getElementById("notes").value
+        };
+
+        workouts.push(workout);
+        saveWorkouts(workouts);
+        loadWorkouts();
+    }
+
+    function addDummyData() {
+        const dummy = [
+            { id: Date.now()+1, date: "2026-04-10", workout_type: "Chest", notes: "Bench press" },
+            { id: Date.now()+2, date: "2026-04-11", workout_type: "Legs", notes: "Squats" },
+            { id: Date.now()+3, date: "2026-04-12", workout_type: "Back", notes: "Deadlifts" }
+        ];
+
+        saveWorkouts(dummy);
+        loadWorkouts();
+    }
+
+    function loadWorkouts() {
+        const workouts = getWorkouts();
+        const container = document.getElementById("workouts");
+        container.innerHTML = "";
+
+        workouts.forEach(w => {
+            const div = document.createElement("div");
+            div.className = "workout";
+
+            div.innerHTML = `
+                <b>Date:</b> ${w.date} <br>
+                <b>Type:</b> ${w.workout_type} <br>
+                <b>Notes:</b> ${w.notes} <br>
+
+                <button onclick="openWorkout(${w.id})">Open</button>
+                <button class="edit-btn" onclick="editWorkout(${w.id})">Edit</button>
+                <button class="delete-btn" onclick="deleteWorkout(${w.id})">Delete</button>
+            `;
+
+            container.appendChild(div);
+        });
+    }
+
+    function deleteWorkout(id) {
+        let workouts = getWorkouts();
+        workouts = workouts.filter(w => w.id !== id);
+        saveWorkouts(workouts);
+        loadWorkouts();
+    }
+
+    function openWorkout(id) {
+        window.location.href = `workout-details.html?workoutId=${id}`;
+    }
+
+    function editWorkout(id) {
+        window.location.href = `workout-details.html?workoutId=${id}&mode=edit`;
+    }
+
+    loadWorkouts();
+</script>
+
+</body>
+</html>
